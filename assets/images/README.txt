@@ -1,0 +1,1 @@
+Coloca aqui as fotografias oficiais e capas. Atualiza os caminhos src no index.html. Usa imagens próprias ou com licença de utilização.

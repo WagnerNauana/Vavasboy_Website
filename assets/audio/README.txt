@@ -1,0 +1,1 @@
+Coloca aqui prévias MP3 autorizadas. Atualiza os audioUrl em script.js para caminhos relativos, por exemplo assets/audio/want-you-preview.mp3. Não publiques ficheiros sem direitos de utilização.

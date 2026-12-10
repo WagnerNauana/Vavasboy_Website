@@ -1,0 +1,130 @@
+{
+  "releases": [
+    {
+      "id": "spotify-release-01",
+      "title": "Spotify Release 01",
+      "artist": "Vava's Boy",
+      "releaseType": "Spotify release",
+      "releaseDate": "",
+      "catalogOrder": 1,
+      "cover": "",
+      "links": {
+        "spotify": "https://open.spotify.com/album/3uLl3cc1KETKReNbji2HpC"
+      }
+    },
+    {
+      "id": "spotify-release-02",
+      "title": "Spotify Release 02",
+      "artist": "Vava's Boy",
+      "releaseType": "Spotify release",
+      "releaseDate": "",
+      "catalogOrder": 2,
+      "cover": "",
+      "links": {
+        "spotify": "https://open.spotify.com/album/7Kn0huqhuqY1ID1sOTsOlk"
+      }
+    },
+    {
+      "id": "spotify-release-03",
+      "title": "Spotify Release 03",
+      "artist": "Vava's Boy",
+      "releaseType": "Spotify release",
+      "releaseDate": "",
+      "catalogOrder": 3,
+      "cover": "",
+      "links": {
+        "spotify": "https://open.spotify.com/album/2aAkEVThXJGq0U91VA3KNd"
+      }
+    },
+    {
+      "id": "spotify-release-04",
+      "title": "Spotify Release 04",
+      "artist": "Vava's Boy",
+      "releaseType": "Spotify release",
+      "releaseDate": "",
+      "catalogOrder": 4,
+      "cover": "",
+      "links": {
+        "spotify": "https://open.spotify.com/album/2yBlG9GJLPesmX1Z3MzzBQ"
+      }
+    },
+    {
+      "id": "loving-u",
+      "title": "Loving U (Original Mix)",
+      "artist": "Vava's Boy x DUPH x KIHUR",
+      "releaseType": "Single",
+      "releaseDate": "",
+      "catalogOrder": 5,
+      "cover": "",
+      "links": {
+        "spotify": "https://open.spotify.com/album/7FgrdeXOYnd5QispGYuhEm",
+        "soundcloud": "https://soundcloud.com/listen-vavas-boy/loving-u",
+        "beatport": "https://www.beatport.com/track/loving-u-feat-kihur-duph/23046762"
+      }
+    },
+    {
+      "id": "spotify-release-06",
+      "title": "Spotify Release 06",
+      "artist": "Vava's Boy",
+      "releaseType": "Spotify release",
+      "releaseDate": "",
+      "catalogOrder": 6,
+      "cover": "",
+      "links": {
+        "spotify": "https://open.spotify.com/album/2H8rVTa7dHNmzDlxu35FjJ"
+      }
+    },
+    {
+      "id": "time-machine",
+      "title": "Time Machine (Original Mix)",
+      "artist": "Vava's Boy",
+      "releaseType": "Single",
+      "releaseDate": "",
+      "catalogOrder": 7,
+      "cover": "",
+      "links": {
+        "spotify": "https://open.spotify.com/album/6kBGCouAlEfCTg95p855A5",
+        "soundcloud": "https://soundcloud.com/listen-vavas-boy/time-machine-radio-edit",
+        "beatport": "https://www.beatport.com/release/time-machine/5105646"
+      }
+    },
+    {
+      "id": "want-you",
+      "title": "Want You (Original Mix)",
+      "artist": "Vava's Boy",
+      "releaseType": "Single",
+      "releaseDate": "",
+      "catalogOrder": 8,
+      "cover": "",
+      "links": {
+        "spotify": "https://open.spotify.com/album/6pVThXDWdmD1HchgEoDCMH",
+        "soundcloud": "https://soundcloud.com/listen-vavas-boy/want-u-vavas-boy-remix",
+        "beatport": "https://www.beatport.com/release/want-you/4688989"
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "id": "true-sessions-vol-1",
+      "title": "True Sessions Vol.1",
+      "artist": "Vava's Boy",
+      "publishedAt": "",
+      "platform": "YouTube",
+      "videoId": "aNykcOxx5Q0",
+      "url": "https://youtu.be/aNykcOxx5Q0",
+      "location": "",
+      "tracklist": []
+    },
+    {
+      "id": "soundroom-b2b-vol-1",
+      "title": "The Soundroom: Vava's Boy & HwX (Exclusive B2B Vol. 1)",
+      "artist": "Vava's Boy & HwX",
+      "publishedAt": "",
+      "platform": "YouTube",
+      "videoId": "1SF6nCDrBBA",
+      "url": "https://youtu.be/1SF6nCDrBBA",
+      "location": "",
+      "tracklist": []
+    }
+  ]
+}

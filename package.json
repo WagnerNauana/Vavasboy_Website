@@ -1,0 +1,11 @@
+{
+  "name": "vavas-boy-artist-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official artist website and multi-platform music catalogue for Vava's Boy",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check api/catalog.js && node --check script.js"
+  }
+}
