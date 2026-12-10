@@ -95,7 +95,7 @@
     }
   });
 
-  // Unified music catalogue: live API when deployed on Vercel, curated JSON in local preview.
+  // Unified music catalogue: live API when deployed on Netlify, curated JSON in local preview.
   const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const platformNames = { spotify: 'Spotify', soundcloud: 'SoundCloud', beatport: 'Beatport', youtube: 'YouTube' };
   const platformOrder = ['spotify', 'soundcloud', 'beatport', 'youtube'];
@@ -180,7 +180,9 @@
     if (releaseHost) releaseHost.innerHTML = releases.map((item, index) => releaseCard(item, index, newestId)).join('');
     if (sessionHost) sessionHost.innerHTML = sessions.map(sessionCard).join('');
     const sourceValues = Object.values(catalogue.sources || {});
-    const integrationsReady = sourceValues.length > 0 && sourceValues.every((status) => status === 'connected');
+    // Beatport is intentionally a manually linked platform, not an automatic feed.
+    const automaticSources = ['spotify', 'soundcloud', 'youtube'];
+    const integrationsReady = automaticSources.every((source) => catalogue.sources?.[source] === 'connected');
     const integrationsPartial = sourceValues.includes('connected') || sourceValues.includes('partial');
     const syncNote = integrationsReady ? ' · Sincronização automática ativa' : integrationsPartial ? ' · Integração parcialmente configurada' : ' · Catálogo de reserva; falta ligar as APIs';
     if (releaseStatus) releaseStatus.textContent = releases.length ? `${releases.length} lançamento(s) no catálogo${catalogue.updatedAt ? ' · Atualizado: ' + new Date(catalogue.updatedAt).toLocaleString('pt-PT') : ''}${syncNote}` : 'Ainda não existem lançamentos para apresentar.';

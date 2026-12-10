@@ -3,9 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "Official artist website and multi-platform music catalogue for Vava's Boy",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test": "node --test tests/*.test.js",
-    "check": "node --check api/catalog.js && node --check script.js"
+    "test": "npm run build && node --test tests/*.test.js",
+    "check": "node --check api/catalog.js && node --check script.js && node --check build.js && node --check netlify/functions/catalog.cjs && node --check netlify/functions/catalog-refresh.mjs",
+    "build": "node build.js"
   }
 }

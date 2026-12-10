@@ -1,6 +1,6 @@
 # Automatic music catalogue — setup guide
 
-The website now has a unified catalogue renderer and a Vercel serverless endpoint. The curated catalogue in `data/catalog.json` remains as a fallback and preserves the currently known releases and two video sessions.
+The website now has a unified catalogue renderer and a Netlify serverless endpoint. The curated catalogue in `data/catalog.json` remains as a fallback and preserves the currently known releases and two video sessions.
 
 ## What is already implemented
 
@@ -9,7 +9,7 @@ The website now has a unified catalogue renderer and a Vercel serverless endpoin
 - Merge of matching releases into one card. ISRC is preferred; title matching is the fallback.
 - Platform links are collected on the same release card.
 - Newest release is labelled `NEW RELEASE`.
-- Vercel cache headers and a daily scheduled refresh plus six-hour cache revalidation when visitors request the catalogue.
+- Netlify cache headers and a daily scheduled refresh plus six-hour cache revalidation when visitors request the catalogue.
 - API credentials are read only on the server; they are not placed in HTML or browser JavaScript.
 
 ## 1. SoundCloud RSS (already supplied)
@@ -45,9 +45,9 @@ For each public playlist, copy its playlist ID: it is the value after `list=` in
 
 This is a public Atom feed. The site reads it server-side, so there is no browser CORS issue and no YouTube API key is needed. The feed is suitable for lightweight recent-video updates; for full playlist history and richer metadata, the optional YouTube Data API integration remains available.
 
-## 5. Add environment variables in Vercel
+## 5. Add environment variables in Netlify
 
-In Vercel: Project → Settings → Environment Variables. Add:
+In Netlify: Project → Settings → Environment Variables. Add:
 
 - `SOUNDCLOUD_RSS_URL` (already supplied above)
 - `YOUTUBE_CHANNEL_ID=UCNXRmdlR6Wgqtr7WoaWwHaw` (already configured in `.env.example`; no API key needed for the public channel feed)
@@ -56,9 +56,9 @@ In Vercel: Project → Settings → Environment Variables. Add:
 
 Optional alternative if you prefer the official API: set `YOUTUBE_API_KEY`, `YOUTUBE_RELEASES_PLAYLIST_ID`, and `YOUTUBE_DJSETS_PLAYLIST_ID` instead of the two RSS variables. Never put credentials in `index.html`, `script.js`, or a public GitHub repository. Redeploy after adding the variables.
 
-## 4. Add environment variables in Vercel
+## 4. Add environment variables in Netlify
 
-In Vercel: Project → Settings → Environment Variables. Add the values listed in `.env.example`:
+In Netlify: Project → Settings → Environment Variables. Add the values listed in `.env.example`:
 
 - `SOUNDCLOUD_RSS_URL` (already supplied above)
 - `YOUTUBE_CHANNEL_ID=UCNXRmdlR6Wgqtr7WoaWwHaw` (already configured in `.env.example`; no API key needed for the public channel feed)
@@ -77,8 +77,8 @@ After deployment, open `/api/catalog` on the website. The JSON should show `sour
 - Spotify and Beatport are preserved as manually curated links for each known release. Their automatic ingestion is not enabled yet; Spotify API access is subject to current developer restrictions and Beatport API access requires a separate application/approval.
 - SoundCloud provides one RSS feed per account, not separate feeds for releases and DJ sets. Classification therefore uses title/description keywords and may need manual correction for unusual titles.
 - Cross-platform matching without ISRC uses normalized titles. If different recordings share the same title, add ISRCs to avoid accidental merging.
-- The Vercel Cron is scheduled once per day for compatibility with the free Hobby tier. The API cache revalidates every six hours when visitors request the catalogue. A more frequent scheduled refresh can be configured later if the hosting plan supports it.
-- The local Live Server preview uses `data/catalog.json`; server integrations work after deployment to Vercel. The YouTube public playlist feed is read without an API key; the official API route is optional.
+- The Netlify Cron is scheduled once per day for compatibility with the free Hobby tier. The API cache revalidates every six hours when visitors request the catalogue. A more frequent scheduled refresh can be configured later if the hosting plan supports it.
+- The local Live Server preview uses `data/catalog.json`; server integrations work after deployment to Netlify. The YouTube public playlist feed is read without an API key; the official API route is optional.
 
 
 ## 6. Spotify album metadata (automatic via oEmbed)
@@ -87,7 +87,7 @@ The eight Spotify album links supplied for Vava's Boy remain in the exact newest
 
 The website references Spotify's returned artwork URL directly; it does not download or rehost Spotify artwork. The first item in the curated order receives the `NEW RELEASE` badge. If one lookup fails, that album keeps its safe catalogue fallback and the other successful lookups still appear. If all lookups fail, the API reports Spotify as `error` and preserves the official links.
 
-This integration is server-side, so it must be deployed to Vercel (or another host running the `/api/catalog` function) to populate metadata in the live site. Opening `index.html` directly or using a static-only preview cannot call the server function. Live Spotify responses could not be verified in this offline build environment; the automated test uses a mocked oEmbed response to verify URL construction, title/cover mapping, and link preservation.
+This integration is server-side, so it must be deployed to Netlify (or another host running the `/api/catalog` function) to populate metadata in the live site. Opening `index.html` directly or using a static-only preview cannot call the server function. Live Spotify responses could not be verified in this offline build environment; the automated test uses a mocked oEmbed response to verify URL construction, title/cover mapping, and link preservation.
 
 Reference endpoint: `https://open.spotify.com/oembed?url=<Spotify album URL>`
 
@@ -108,7 +108,7 @@ Official YouTube documentation remains the authority for API behavior. The chann
 
 The YouTube title classifier now has three outcomes: `session`, `release`, and `unclassified`. Unclassified uploads are intentionally excluded from both automatic sections to avoid turning unrelated channel videos into music releases. They can be curated manually or assigned through dedicated playlists later.
 
-Local checks: `npm test` runs the built-in Node test suite; `npm run check` performs JavaScript syntax checks. These checks do not replace a live Vercel deployment test or a live check against the external feeds.
+Local checks: `npm test` runs the built-in Node test suite; `npm run check` performs JavaScript syntax checks. These checks do not replace a live Netlify deployment test or a live check against the external feeds.
 
 ## Spotify links supplied by the artist (manual order)
 

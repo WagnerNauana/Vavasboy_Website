@@ -63,3 +63,20 @@ test('resolves Spotify album titles and artwork through the public oEmbed endpoi
   assert.equal(releases[0].cover, 'https://i.scdn.co/image/example');
   assert.equal(releases[0].links.spotify, 'https://open.spotify.com/album/3uLl3cc1KETKReNbji2HpC?si=test');
 });
+
+test('external catalogue requests receive an abort signal to prevent hanging functions', async () => {
+  const { fetchWithTimeout } = require('../api/catalog');
+  const originalFetch = global.fetch;
+  let receivedSignal = null;
+  global.fetch = async (_url, options) => {
+    receivedSignal = options.signal;
+    return { ok: true, status: 200 };
+  };
+  try {
+    const response = await fetchWithTimeout('https://example.com/feed');
+    assert.equal(response.ok, true);
+    assert.ok(receivedSignal instanceof AbortSignal);
+  } finally {
+    global.fetch = originalFetch;
+  }
+});

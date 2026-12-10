@@ -7,8 +7,17 @@ const json = (res, status, body) => {
   res.end(JSON.stringify(body));
 };
 
+const FETCH_TIMEOUT_MS = 10000;
+
+function fetchWithTimeout(url, options = {}, timeoutMs = FETCH_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error('Request timed out')), timeoutMs);
+  return fetch(url, { ...options, signal: controller.signal })
+    .finally(() => clearTimeout(timer));
+}
+
 async function getJSON(url, options = {}) {
-  const response = await fetch(url, { ...options, headers: { Accept: 'application/json', ...(options.headers || {}) } });
+  const response = await fetchWithTimeout(url, { ...options, headers: { Accept: 'application/json', ...(options.headers || {}) } });
   if (!response.ok) throw new Error(`HTTP ${response.status} from ${new URL(url).hostname}`);
   return response.json();
 }
@@ -40,7 +49,7 @@ function xmlAttribute(block, tag, attribute) {
 
 async function soundCloudRSS(feedUrl) {
   if (!feedUrl) return [];
-  const response = await fetch(feedUrl, { headers: { Accept: 'application/rss+xml, application/xml, text/xml' } });
+  const response = await fetchWithTimeout(feedUrl, { headers: { Accept: 'application/rss+xml, application/xml, text/xml' } });
   if (!response.ok) throw new Error(`RSS returned HTTP ${response.status}`);
   const xml = await response.text();
   const itemBlocks = xml.match(/<item\b[\s\S]*?<\/item>/gi) || [];
@@ -82,7 +91,7 @@ function classifyYouTubeTitle(title = '') {
 async function youtubeChannelRSS(channelId) {
   if (!channelId) return [];
   const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(channelId)}`;
-  const response = await fetch(feedUrl, { headers: { Accept: 'application/atom+xml, application/xml, text/xml' } });
+  const response = await fetchWithTimeout(feedUrl, { headers: { Accept: 'application/atom+xml, application/xml, text/xml' } });
   if (!response.ok) throw new Error(`YouTube channel feed returned HTTP ${response.status}`);
   const xml = await response.text();
   const entryBlocks = xml.match(/<entry\b[\s\S]*?<\/entry>/gi) || [];
@@ -111,7 +120,7 @@ async function youtubeChannelRSS(channelId) {
 
 async function youtubePlaylistRSS(feedUrl, contentType) {
   if (!feedUrl) return [];
-  const response = await fetch(feedUrl, { headers: { Accept: 'application/atom+xml, application/xml, text/xml' } });
+  const response = await fetchWithTimeout(feedUrl, { headers: { Accept: 'application/atom+xml, application/xml, text/xml' } });
   if (!response.ok) throw new Error(`YouTube RSS returned HTTP ${response.status}`);
   const xml = await response.text();
   const entryBlocks = xml.match(/<entry\b[\s\S]*?<\/entry>/gi) || [];
@@ -216,7 +225,7 @@ async function spotifyAlbumMetadata(releases, fetcher = fetch) {
     try {
       const spotifyUrl = item.links.spotify.split('?')[0];
       const endpoint = `https://open.spotify.com/oembed?url=${encodeURIComponent(spotifyUrl)}`;
-      const response = await fetcher(endpoint, { headers: { Accept: 'application/json' } });
+      const response = await fetcher(endpoint, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
       const title = typeof data.title === 'string' ? data.title.trim() : '';
@@ -356,3 +365,4 @@ module.exports.classifyYouTubeTitle = classifyYouTubeTitle;
 module.exports.normalizeTitle = normalizeTitle;
 module.exports.mergeReleases = mergeReleases;
 module.exports.spotifyAlbumMetadata = spotifyAlbumMetadata;
+module.exports.fetchWithTimeout = fetchWithTimeout;
