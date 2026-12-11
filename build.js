@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const root = __dirname;
 const output = path.join(root, 'dist');
-const publicFiles = ['index.html', 'styles.css', 'script.js', 'presskit-config.js', 'robots.txt'];
+const publicFiles = ['index.html', 'styles.css', 'script.js', 'presskit-config.js', 'robots.txt', 'sitemap.xml', '_headers'];
 
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });

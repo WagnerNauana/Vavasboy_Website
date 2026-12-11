@@ -1,31 +1,33 @@
 <!DOCTYPE html>
-<html lang="pt-PT" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Vava's Boy | Official DJ &amp; Producer</title>
-  <meta name="description" content="Website oficial de Vava's Boy, DJ e produtor moçambicano de música eletrónica. Descobre lançamentos, Afro House, Tech House, Deep House, DJ sets, fotografias e contactos para bookings." />
+  <meta name="description" content="Official website of Vava's Boy, Mozambican DJ and electronic music producer. Explore releases, Afro House, Tech House, Deep House, DJ sets, photos and booking enquiries." />
   <meta name="author" content="Vava's Boy" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0b0b0b" />
   <meta name="color-scheme" content="dark light" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vava's Boy" />
-  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Vava's Boy | Official DJ &amp; Producer" />
-  <meta property="og:description" content="Website oficial de Vava's Boy. Explora lançamentos, DJ sets, Afro House, Tech House, Deep House e contactos para bookings." />
+  <meta property="og:description" content="Official website of Vava's Boy. Explore releases, DJ sets, Afro House, Tech House, Deep House and booking enquiries." />
   <meta property="og:image" content="https://www.dropbox.com/scl/fi/qi3l096po9akm9dk40twl/DSC_5777.jpg?rlkey=gb8uha1s9b7ytoa1mzcqn0f06&amp;raw=1" />
   <meta property="og:image:alt" content="Vava's Boy — fotografia oficial do artista" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Vava's Boy | Official DJ &amp; Producer" />
-  <meta name="twitter:description" content="Lançamentos, DJ sets, Afro House, Tech House, Deep House e bookings de Vava's Boy." />
+  <meta name="twitter:description" content="Releases, DJ sets, Afro House, Tech House, Deep House and bookings for Vava's Boy." />
   <meta name="twitter:image" content="https://www.dropbox.com/scl/fi/qi3l096po9akm9dk40twl/DSC_5777.jpg?rlkey=gb8uha1s9b7ytoa1mzcqn0f06&amp;raw=1" />
-  <!-- Canonical e og:url serão adicionados quando o domínio final estiver confirmado. -->
+  <link rel="canonical" href="https://vavasboy.netlify.app/" />
+  <meta property="og:url" content="https://vavasboy.netlify.app/" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Vava's Boy",
+    "url": "https://vavasboy.netlify.app/",
     "alternateName": "Vava’s Boy",
     "jobTitle": "DJ and Electronic Music Producer",
     "description": "Mozambican electronic music DJ and producer working across Afro House, Afro Tech, Deep House, Tech House and Minimal House.",
@@ -41,14 +43,16 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preload" as="image" href="https://i.postimg.cc/L4fLbXkL/Presskit-2k25.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <!-- Alguns materiais opcionais permanecem ocultos até serem fornecidos pelo artista. -->
-  <main class="epk-sheet">
+  <main class="epk-sheet" id="main-content" tabindex="-1">
     <!-- ======================================================================
          1. HERO FULL-BLEED CENTRALIZADO
          ====================================================================== -->
@@ -56,7 +60,12 @@
       <div class="hero-media">
         <div class="hero-top-bar">
           <span class="hero-badge"><span class="hero-badge-dot"></span> Official EPK / Press Kit</span>
-          <button class="theme-toggle" type="button" id="themeToggleBtn" aria-label="Alternar tema claro ou escuro">
+          <div class="language-switch" role="group" aria-label="Language selector">
+            <button type="button" class="language-option active" data-language="en" aria-pressed="true">EN</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" class="language-option" data-language="pt" aria-pressed="false">PT</button>
+          </div>
+          <button class="theme-toggle" type="button" id="themeToggleBtn" aria-label="Toggle light or dark theme">
             <span id="themeIcon">◐</span>
             <span id="themeLabel">Modo Escuro</span>
           </button>
@@ -104,16 +113,15 @@
 
     <!-- Barra de Navegação Horizontal Rolável -->
     <div class="quick-nav-wrap">
-      <div class="quick-nav" id="quickNav">
+      <nav class="quick-nav" id="quickNav" aria-label="Main sections">
         <a class="nav-pill active" href="#sec-sobre">Sobre</a>
         <a class="nav-pill" href="#sec-releases">Releases</a>
         <a class="nav-pill" href="#sec-live-sessions">Live Sessions</a>
-        <a class="nav-pill" href="#sec-listen">Listen now!</a>
         <a class="nav-pill" href="#sec-press-photos">Press Photos</a>
         <a class="nav-pill" href="#sec-downloads">Downloads &amp; Loja</a>
         <a class="nav-pill" href="#sec-bookings">Bookings</a>
         <a class="nav-pill" href="#sec-newsletter">Newsletter</a>
-      </div>
+      </nav>
     </div>
 
     <!-- ======================================================================
@@ -170,27 +178,8 @@
         <span class="section-subtitle">Lançamentos, remixes e exclusivos</span>
       </div>
 
-      <p class="catalog-status" id="releaseCatalogStatus" role="status" aria-live="polite">A carregar catálogo musical…</p>
+      <p class="catalog-status" id="releaseCatalogStatus" role="status" aria-live="polite" aria-atomic="true">A carregar catálogo musical…</p>
       <div class="releases-grid" id="releaseCatalog"></div>
-
-      <!-- Player Oficial Embutido (Spotify) -->
-      <div class="embed-box">
-        <div class="embed-box-header">
-          <span>Audição Direta • Spotify</span>
-          <span>Vava’s Boy</span>
-        </div>
-        <iframe
-          style="border-radius:4px"
-          src="https://open.spotify.com/embed/album/7FgrdeXOYnd5QispGYuhEm?utm_source=generator"
-          width="100%"
-          height="152"
-          frameborder="0"
-          allowfullscreen=""
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
-          title="Spotify Player — Vava’s Boy"
-        ></iframe>
-      </div>
     </section>
 
     <!-- ======================================================================
@@ -205,68 +194,9 @@
         <span class="section-subtitle">SoundCloud &amp; YouTube</span>
       </div>
 
-      <p class="catalog-status" id="sessionCatalogStatus" role="status" aria-live="polite">A carregar DJ Sets e Live Sessions…</p>
+      <p class="catalog-status" id="sessionCatalogStatus" role="status" aria-live="polite" aria-atomic="true">A carregar DJ Sets e Live Sessions…</p>
       <div class="sessions-list" id="sessionCatalog"></div>
 
-    </section>
-
-    <!-- ======================================================================
-         5. CARROSSEL "LISTEN NOW!" (PRÉVIAS RÁPIDAS NO MINI-PLAYER)
-         ====================================================================== -->
-    <section class="epk-section" id="sec-listen">
-      <div class="section-header">
-        <div class="section-title-group">
-          <span class="section-index">04 /</span>
-          <h2 class="section-title">Listen now!</h2>
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow" type="button" data-carousel-target="listenTrack" data-dir="-1" aria-label="Anterior">
-            &#8249;
-          </button>
-          <button class="carousel-arrow" type="button" data-carousel-target="listenTrack" data-dir="1" aria-label="Seguinte">
-            &#8250;
-          </button>
-        </div>
-      </div>
-
-      <p class="catalog-status" id="audioPreviewStatus">Prévias de áudio em preparação. Os controlos serão ativados quando os ficheiros autorizados forem adicionados.</p>
-      <div class="horizontal-track" id="listenTrack">
-        <article class="track-card" data-track-index="0">
-          <div class="track-cover-wrap">
-            <img loading="lazy" decoding="async" src="[1. URL DA CAPA QUADRADA - VAVA'S BOY - WANT YOU]" alt="Want You (Original Mix)" />
-            <button class="cover-play-btn" type="button" aria-label="Prévia de Want You ainda não disponível" disabled>▶</button>
-          </div>
-          <div class="track-meta">
-            <h3 class="track-title">Want You (Original Mix)</h3>
-            <p class="track-artist">Vava's Boy</p>
-            <button class="pill-play-btn" type="button" disabled>Prévia em breve</button>
-          </div>
-        </article>
-
-        <article class="track-card" data-track-index="1">
-          <div class="track-cover-wrap">
-            <img loading="lazy" decoding="async" src="[2. URL DA CAPA QUADRADA - VAVA'S BOY X DUPH X KIHUR - LOVING U]" alt="Loving U (Original Mix)" />
-            <button class="cover-play-btn" type="button" aria-label="Prévia de Loving U ainda não disponível" disabled>▶</button>
-          </div>
-          <div class="track-meta">
-            <h3 class="track-title">Loving U (Original Mix)</h3>
-            <p class="track-artist">Vava's Boy x DUPH x KIHUR</p>
-            <button class="pill-play-btn" type="button" disabled>Prévia em breve</button>
-          </div>
-        </article>
-
-        <article class="track-card" data-track-index="2">
-          <div class="track-cover-wrap">
-            <img loading="lazy" decoding="async" src="[3. URL DA CAPA QUADRADA - VAVA'S BOY - TIME MACHINE]" alt="Time Machine (Original Mix)" />
-            <button class="cover-play-btn" type="button" aria-label="Prévia de Time Machine ainda não disponível" disabled>▶</button>
-          </div>
-          <div class="track-meta">
-            <h3 class="track-title">Time Machine (Original Mix)</h3>
-            <p class="track-artist">Vava's Boy</p>
-            <button class="pill-play-btn" type="button" disabled>Prévia em breve</button>
-          </div>
-        </article>
-      </div>
     </section>
 
     <!-- ======================================================================
@@ -275,7 +205,7 @@
     <section class="epk-section" id="sec-press-photos">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="section-index">05 /</span>
+          <span class="section-index">04 /</span>
           <h2 class="section-title">Press Photos</h2>
         </div>
         <span class="section-subtitle">Clique para ampliar em alta resolução</span>
@@ -360,7 +290,7 @@
       </a>
     </section>
 
-    <!-- Playlist Oficial reservada para uma fase futura, conforme decisão do artista. -->
+    <!-- Playlist section intentionally omitted by artist decision. -->
 
     <!-- ======================================================================
          8. DOWNLOADS, PRESS KIT E MATERIAIS DO ARTISTA
@@ -368,7 +298,7 @@
     <section class="epk-section" id="sec-downloads">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="section-index">07 /</span>
+          <span class="section-index">05 /</span>
           <h2 class="section-title">Downloads &amp; Artist Materials</h2>
         </div>
         <span class="section-subtitle">Materiais oficiais para promotores e parceiros</span>
@@ -421,7 +351,7 @@
     <section class="epk-section" id="sec-bookings">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="section-index">08 /</span>
+          <span class="section-index">06 /</span>
           <h2 class="section-title">Bookings</h2>
         </div>
         <span class="section-subtitle">Shows, Clubes &amp; Festivais</span>
@@ -448,9 +378,11 @@
         <div class="booking-form-heading">
           <p class="booking-label">Booking Enquiry</p>
           <h3>Let's work together</h3>
-          <p class="booking-note">Preenche os detalhes do evento. O teu programa de email abrirá uma mensagem pronta para enviares para a equipa de Vava's Boy.</p>
+          <p class="booking-note">Preenche os detalhes do evento e envia o pedido diretamente através do website.</p>
         </div>
-        <form id="bookingForm" class="booking-form">
+        <form id="bookingForm" class="booking-form" name="booking" method="POST" action="/?form=booking#sec-bookings" data-netlify="true" data-netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="booking" />
+          <p class="form-honeypot" aria-hidden="true"><label>Não preencher: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
           <label>Nome / Organização<input name="name" autocomplete="name" required maxlength="120" placeholder="O teu nome ou organização"></label>
           <label>Email de contacto<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="name@example.com"></label>
           <label>País<input name="country" autocomplete="country-name" required maxlength="80" placeholder="País do evento"></label>
@@ -461,7 +393,7 @@
           <label class="booking-form-wide">Mensagem<textarea name="message" rows="5" required maxlength="3000" placeholder="Conta-nos mais sobre o evento, horário, line-up e requisitos..."></textarea></label>
           <div class="booking-form-wide booking-form-submit">
             <button class="action-chip action-chip-primary" type="submit">Enviar pedido de booking ↗</button>
-            <p class="booking-form-status" id="bookingFormStatus" role="status" aria-live="polite">O formulário prepara um email no teu dispositivo; não envia dados automaticamente.</p>
+            <p class="booking-form-status" id="bookingFormStatus" role="status" aria-live="polite" aria-atomic="true">O pedido será enviado com segurança e ficará disponível para a equipa de Vava's Boy.</p>
           </div>
         </form>
       </div>
@@ -473,7 +405,7 @@
     <section class="epk-section newsletter-section" id="sec-newsletter">
       <div class="section-header">
         <div class="section-title-group">
-          <span class="section-index">09 /</span>
+          <span class="section-index">07 /</span>
           <h2 class="section-title">Stay Connected</h2>
         </div>
         <span class="section-subtitle">New Music • DJ Sets • Events</span>
@@ -484,14 +416,16 @@
           <h3>Be the first to hear what's next.</h3>
           <p>Recebe novidades sobre novos lançamentos, DJ sets e próximos eventos.</p>
         </div>
-        <form id="newsletterForm" class="newsletter-form">
+        <form id="newsletterForm" class="newsletter-form" name="newsletter" method="POST" action="/?form=newsletter#sec-newsletter" data-netlify="true" data-netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="newsletter" />
+          <p class="form-honeypot" aria-hidden="true"><label>Não preencher: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
           <label for="newsletterEmail">O teu endereço de email</label>
           <div class="newsletter-input-row">
             <input id="newsletterEmail" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="name@example.com" />
             <button class="action-chip action-chip-primary" type="submit">Subscribe ↗</button>
           </div>
-          <label class="newsletter-consent"><input type="checkbox" name="consent" required /> Concordo em enviar um pedido para receber atualizações de Vava's Boy.</label>
-          <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite">Ao submeter, será aberto o teu programa de email com um pedido de subscrição. Ainda não existe uma lista automática de contactos.</p>
+          <label class="newsletter-consent"><input type="checkbox" name="consent" required /> Autorizo o registo do meu email para receber futuras atualizações de Vava's Boy.</label>
+          <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite" aria-atomic="true">O pedido será registado. O envio automático de newsletters ainda não está ativado.</p>
         </form>
       </div>
     </section>
@@ -505,24 +439,9 @@
   </main>
 
   <!-- ========================================================================
-       MINI-PLAYER FLUTUANTE DE PRÉVIA SONORA
-       ======================================================================== -->
-  <aside class="mini-player" id="miniPlayer" aria-live="polite">
-    <img loading="lazy" decoding="async" class="mini-cover" id="miniCover" src="" alt="" />
-    <div class="mini-info">
-      <div class="mini-title" id="miniTitle">Faixa</div>
-      <div class="mini-progress-wrap">
-        <div class="mini-progress-bar" id="miniProgressBar"></div>
-      </div>
-    </div>
-    <button class="pill-play-btn" type="button" id="miniToggleBtn">❚❚ Pausar</button>
-    <button class="carousel-arrow" type="button" id="miniCloseBtn" aria-label="Fechar player">✕</button>
-  </aside>
-
-  <!-- ========================================================================
        MODAL LIGHTBOX EM TELA CHEIA (PRESS PHOTOS)
        ======================================================================== -->
-  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Visualizador de Press Photos">
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualizador de Press Photos">
     <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Fechar foto">✕</button>
     <div class="lightbox-stage">
       <button class="lightbox-nav prev" type="button" id="lightboxPrev" aria-label="Foto anterior">&#8249;</button>

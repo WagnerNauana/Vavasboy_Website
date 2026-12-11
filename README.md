@@ -50,7 +50,7 @@ A estrutura de catálogo automático está adaptada para Netlify. O feed RSS pú
 
 ## Publicação
 
-O website é publicado no Netlify. O endpoint `/api/catalog` é executado por uma Netlify Function; a função programada faz um aquecimento diário da cache às 03:00 UTC. Não inclui backend, painel de administração nem formulário de booking com envio para servidor. O botão de email deve usar um endereço real; para receber formulários sem abrir o cliente de email, será necessário integrar um serviço de formulários ou backend.
+O website é publicado no Netlify. O endpoint `/api/catalog` é executado por uma Netlify Function; a função programada faz um aquecimento diário da cache às 03:00 UTC. Os formulários Booking e Newsletter usam Netlify Forms para registar submissões no painel do site depois da publicação. A captura e as notificações por email ainda precisam de ser confirmadas num teste online; consulta `NETLIFY-FORMS-SETUP.md`.
 
 ## Importante
 
@@ -74,12 +74,12 @@ Run `npm test` to execute the catalogue classification and cross-platform merge 
 
 ## Bookings
 
-The booking section displays `vavasboy111@gmail.com` and includes an enquiry form. On submission, the form validates the required fields and opens the visitor's configured email application with a pre-filled message addressed to the booking email. It does **not** send or store submissions on a server. For automatic delivery without requiring the visitor's email app, configure a trusted email provider and server-side endpoint before launch.
+The booking section displays `vavasboy111@gmail.com` and includes a Netlify Forms enquiry form. On the deployed Netlify site, valid submissions are POSTed to Netlify Forms and stored in the site's Forms dashboard. To receive booking enquiries by email, enable a Netlify form notification addressed to `vavasboy111@gmail.com`. This capture and notification flow has not yet been verified on the live deployment.
 
 
 ## Newsletter / Updates
 
-The newsletter section currently validates an email address and opens a pre-filled email to `vavasboy111@gmail.com`. It does not store addresses or subscribe visitors automatically. Connect an email marketing provider or a server-side subscription endpoint before describing this as an active mailing list.
+The newsletter form records the visitor's email and consent as a separate Netlify Forms submission on the deployed site. This is **not** an active mailing-list subscription: no campaign, welcome email, or automated newsletter delivery is configured. Connect a mailing-list provider and implement confirmed opt-in and unsubscribe handling before sending marketing emails.
 
 
 ## Estado após auditoria pré-publicação
@@ -103,3 +103,7 @@ The newsletter section currently validates an email address and opens a pre-fill
 6. O build copia apenas HTML, CSS, JS público, `assets/` e `data/` para `dist/`; o código server-side e os testes não são publicados como ficheiros estáticos.
 
 Executa `npm test`, `npm run check` e `npm run build` antes de publicar. Os testes locais não comprovam a disponibilidade das APIs externas.
+
+
+## Intended temporary website address
+The artist selected `https://vavasboy.netlify.app/`. The Netlify site itself must be renamed to `vavasboy` in the dashboard if that site name is available; the code configuration alone does not reserve or activate the subdomain.

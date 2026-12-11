@@ -127,7 +127,7 @@
         `<a class="platform-btn" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${platformNames[key]}</a>`
       ).join('');
     const label = [item.releaseType, item.label, item.releaseDate ? new Date(item.releaseDate).getFullYear() : ''].filter(Boolean).join(' · ');
-    return `<article class="release-card" data-release-id="${escapeHTML(item.id || index)}">
+    return `<article class="release-card catalog-enter" style="--card-index:${index}" data-release-id="${escapeHTML(item.id || index)}">
       <div class="release-cover"><img loading="lazy" decoding="async" src="${escapeHTML(cover)}" alt="${escapeHTML(item.title)}" /></div>
       <div class="release-meta">${item.id === newestId ? '<span class="release-new-tag">NEW RELEASE</span>' : ''}
         <h3 class="release-title">${escapeHTML(item.title)}</h3><p class="release-label">${escapeHTML(item.artist || "Vava's Boy")}${label ? ' · ' + escapeHTML(label) : ''}</p>
@@ -146,7 +146,7 @@
         : '';
     const externalUrl = isYouTube ? (youtubeUrl || (validVideoId ? `https://youtu.be/${item.videoId}` : '')) : soundCloudUrl;
     const platformLink = externalUrl ? `<a class="platform-btn" href="${escapeHTML(externalUrl)}" target="_blank" rel="noopener noreferrer">Abrir no ${escapeHTML(item.platform || 'site')}</a>` : '';
-    return `<article class="session-card"><div class="video-16-9">${media}</div><div class="session-body">
+    return `<article class="session-card catalog-enter" style="--card-index:${Number(item.catalogOrder || 0) % 8}"><div class="video-16-9">${media}</div><div class="session-body">
       <div class="session-top"><div><h3 class="session-title">${escapeHTML(item.title)}</h3><p class="session-location">${escapeHTML(item.artist || "Vava's Boy")}${item.location ? ' · ' + escapeHTML(item.location) : ''}</p></div></div>
       <div class="platform-links">${platformLink}</div></div></article>`;
   }
@@ -221,11 +221,13 @@
     lightboxImg.alt = image?.alt || caption;
     lightboxCaption.textContent = `${caption} (${photoIndex + 1} / ${photoButtons.length})`;
     lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     lightboxClose?.focus();
   }
   function closePhoto() {
     lightbox?.classList.remove('open');
+    lightbox?.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     previousFocus?.focus?.();
   }
@@ -237,94 +239,6 @@
   $('#lightboxPrev')?.addEventListener('click', () => showPhoto(photoIndex - 1));
   $('#lightboxNext')?.addEventListener('click', () => showPhoto(photoIndex + 1));
   lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) closePhoto(); });
-
-  // Real audio previews only. No synthetic substitute: a missing MP3 is clearly reported.
-  const TRACKS = [
-    { title: 'Want You (Original Mix)', artist: "Vava's Boy", card: 0, audioUrl: "[1. URL DO ARQUIVO MP3 DE PRÉVIA - WANT YOU]" },
-    { title: 'Loving U (Original Mix)', artist: "Vava's Boy x DUPH x KIHUR", card: 1, audioUrl: "[2. URL DO ARQUIVO MP3 DE PRÉVIA - LOVING U]" },
-    { title: 'Time Machine (Original Mix)', artist: "Vava's Boy", card: 2, audioUrl: "[3. URL DO ARQUIVO MP3 DE PRÉVIA - TIME MACHINE]" }
-  ];
-  const player = $('#miniPlayer');
-  const miniCover = $('#miniCover');
-  const miniTitle = $('#miniTitle');
-  const progress = $('#miniProgressBar');
-  const toggle = $('#miniToggleBtn');
-  let audio = new Audio();
-  audio.preload = 'none';
-  let currentTrack = -1;
-  function validAudio(url) { return Boolean(url && !url.startsWith('[') && (/^https?:\/\//i.test(url) || !/^[a-z]+:/i.test(url))); }
-  function updatePlayerButtons() {
-    $$('.track-card').forEach((card) => {
-      const active = Number(card.dataset.trackIndex) === currentTrack && !audio.paused && !audio.ended;
-      card.classList.toggle('is-playing', active);
-      const cover = $('.cover-play-btn', card);
-      const pill = $('.pill-play-btn', card);
-      if (cover) cover.textContent = active ? '❚❚' : '▶';
-      if (pill) pill.textContent = active ? '❚❚ Pausar' : '▶ Play';
-    });
-    if (toggle) toggle.textContent = audio.paused ? '▶ Tocar' : '❚❚ Pausar';
-  }
-  function setProgress() {
-    const percent = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
-    if (progress) progress.style.width = `${Math.min(100, Math.max(0, percent))}%`;
-  }
-  async function playTrack(index) {
-    const track = TRACKS[index];
-    if (!track || !player || !validAudio(track.audioUrl)) return;
-    player.classList.add('visible');
-    currentTrack = index;
-    const card = $(`[data-track-index="${index}"]`);
-    const cover = $('img', $('.track-cover-wrap', card) || card);
-    if (miniCover && cover) miniCover.src = cover.src;
-    if (!validAudio(track.audioUrl)) {
-      audio.pause();
-      miniTitle.textContent = `${track.title} — prévia de áudio ainda não adicionada`;
-      if (progress) progress.style.width = '0%';
-      updatePlayerButtons();
-      return;
-    }
-    if (audio.src !== new URL(track.audioUrl, location.href).href) {
-      audio.pause();
-      audio.src = track.audioUrl;
-      audio.load();
-    }
-    try {
-      await audio.play();
-      miniTitle.textContent = `${track.title} — ${track.artist}`;
-    } catch (error) {
-      miniTitle.textContent = 'Não foi possível reproduzir esta prévia. Verifica o ficheiro de áudio.';
-    }
-    updatePlayerButtons();
-  }
-  function pauseTrack() { audio.pause(); updatePlayerButtons(); }
-  $$('.track-card').forEach((card) => {
-    const index = Number(card.dataset.trackIndex);
-    $$('.cover-play-btn, .pill-play-btn', card).forEach((button) => button.addEventListener('click', () => {
-      if (currentTrack === index && !audio.paused) pauseTrack();
-      else playTrack(index);
-    }));
-  });
-  toggle?.addEventListener('click', () => {
-    if (currentTrack < 0) return;
-    if (audio.paused) playTrack(currentTrack); else pauseTrack();
-  });
-  $('#miniCloseBtn')?.addEventListener('click', () => {
-    audio.pause();
-    audio.removeAttribute('src');
-    audio.load();
-    currentTrack = -1;
-    player?.classList.remove('visible');
-    if (progress) progress.style.width = '0%';
-    updatePlayerButtons();
-  });
-  audio.addEventListener('timeupdate', setProgress);
-  audio.addEventListener('play', updatePlayerButtons);
-  audio.addEventListener('pause', updatePlayerButtons);
-  audio.addEventListener('ended', () => { if (progress) progress.style.width = '0%'; updatePlayerButtons(); });
-  audio.addEventListener('error', () => {
-    if (currentTrack >= 0 && miniTitle) miniTitle.textContent = 'Erro ao carregar o áudio. Confirma o URL ou o ficheiro MP3.';
-    updatePlayerButtons();
-  });
 
   // Horizontal carousel controls; touch scrolling remains native on mobile.
   $$('[data-carousel-target]').forEach((button) => button.addEventListener('click', () => {
@@ -340,6 +254,7 @@
     const email = emailText?.textContent.trim() || '';
     if (!email || email.startsWith('[')) {
       copyButton.textContent = 'Adicionar email primeiro';
+      if (typeof translateSubtree === 'function') translateSubtree(copyButton);
       return;
     }
     try {
@@ -352,44 +267,71 @@
         if (!copied) throw new Error('Copy unavailable');
       }
       copyButton.textContent = '✓ Copiado';
+      if (typeof translateSubtree === 'function') translateSubtree(copyButton);
     } catch (_) { copyButton.textContent = 'Copia manualmente o email'; }
-    window.setTimeout(() => { copyButton.textContent = 'Copiar'; }, 2200);
+    if (typeof translateSubtree === 'function') translateSubtree(copyButton);
+    window.setTimeout(() => { copyButton.textContent = 'Copiar'; if (typeof translateSubtree === 'function') translateSubtree(copyButton); }, 2200);
   });
 
-  // Booking enquiry: prepare an email locally (no third-party form service or server storage).
+  // Submit forms through Netlify Forms (server-side capture, no visitor email app required).
   const bookingForm = $('#bookingForm');
+  const newsletterForm = $('#newsletterForm');
+  const eventDateInput = bookingForm?.elements?.namedItem('eventDate');
+  if (eventDateInput) {
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    eventDateInput.min = localToday;
+  }
+
+  const submitNetlifyForm = async (form, status, successMessage, errorMessage) => {
+    if (!form || !status || !form.reportValidity()) return;
+    const submitButton = form.querySelector('[type="submit"]');
+    const originalButtonText = submitButton?.textContent || '';
+    if (submitButton) { submitButton.disabled = true; submitButton.setAttribute('aria-busy', 'true'); }
+    status.textContent = 'A enviar…';
+    if (typeof translateSubtree === 'function') translateSubtree(status);
+    try {
+      const payload = new URLSearchParams();
+      for (const [key, value] of new FormData(form).entries()) {
+        if (typeof value === 'string') payload.append(key, value);
+      }
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString()
+      });
+      if (!response.ok) throw new Error(`Form submission failed (${response.status})`);
+      status.textContent = successMessage;
+      form.reset();
+      if (form === bookingForm && eventDateInput) {
+        const today = new Date();
+        eventDateInput.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      }
+    } catch (error) {
+      status.textContent = errorMessage;
+    } finally {
+      if (submitButton) { submitButton.disabled = false; submitButton.removeAttribute('aria-busy'); submitButton.textContent = originalButtonText; }
+      if (typeof translateSubtree === 'function') translateSubtree(status);
+      if (submitButton && typeof translateSubtree === 'function') translateSubtree(submitButton);
+    }
+  };
+
   bookingForm?.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!bookingForm.reportValidity()) return;
-    const data = new FormData(bookingForm);
-    const fields = [
-      ['Name / Organization', data.get('name')],
-      ['Contact email', data.get('email')],
-      ['Country', data.get('country')],
-      ['City', data.get('city')],
-      ['Event date', data.get('eventDate') || 'Not specified'],
-      ['Event type', data.get('eventType')],
-      ['Budget / Fee', data.get('budget') || 'Not specified'],
-      ['Message', data.get('message')]
-    ];
-    const subject = `Booking Enquiry — Vava's Boy — ${data.get('name')}`;
-    const body = fields.map(([label, value]) => `${label}:\n${value}`).join('\n\n');
-    const status = $('#bookingFormStatus');
-    if (status) status.textContent = 'A abrir o teu programa de email. Confirma e envia a mensagem para concluir o pedido.';
-    window.location.href = `mailto:vavasboy111@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    submitNetlifyForm(
+      bookingForm, $('#bookingFormStatus'),
+      "Pedido enviado com sucesso. A equipa de Vava's Boy recebeu os teus dados.",
+      "Não foi possível enviar o pedido. Verifica a ligação e tenta novamente, ou contacta vavasboy111@gmail.com."
+    );
   });
 
-  // Newsletter request: opens a pre-filled email; no mailing list is stored yet.
-  const newsletterForm = $('#newsletterForm');
   newsletterForm?.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!newsletterForm.reportValidity()) return;
-    const email = String(new FormData(newsletterForm).get('email') || '').trim();
-    const subject = "Newsletter Subscription Request — Vava's Boy";
-    const body = `Please add this address to Vava's Boy updates, if a mailing list is available:\n\n${email}\n\nI agree to receive updates about new music, DJ sets and events.`;
-    const status = $('#newsletterStatus');
-    if (status) status.textContent = 'A abrir o teu programa de email. Envia a mensagem para concluir o pedido; ainda não foi criada uma subscrição automática.';
-    window.location.href = `mailto:vavasboy111@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    submitNetlifyForm(
+      newsletterForm, $('#newsletterStatus'),
+      "Pedido registado com sucesso. Obrigado pelo teu interesse!",
+      "Não foi possível registar a inscrição. Verifica a ligação e tenta novamente."
+    );
   });
 
   // Active navigation state while scrolling.
@@ -435,6 +377,159 @@
   } else {
     uniqueMotionTargets.forEach((element) => element.classList.add('is-visible'));
   }
+
+  // EN is the default language. The visitor's choice is remembered locally.
+  const translations = {
+    'Sobre': 'About', 'Biografia & Press Info': 'Biography & Press Info',
+    'Lançamentos': 'Releases', 'DJ Sets & Live Sessions': 'DJ Sets & Live Sessions',
+    'Galeria de Imprensa': 'Press Gallery', 'Fotografias de Imprensa': 'Press Photos',
+    'Materiais do Artista': 'Artist Materials', 'Contactos': 'Contact',
+    'Shows, Clubes & Festivais': 'Shows, Clubs & Festivals',
+    'Novos lançamentos • DJ Sets • Eventos': 'New Releases • DJ Sets • Events',
+    'A carregar catálogo musical…': 'Loading music catalogue…',
+    'Links das plataformas em atualização': 'Platform links are being updated',
+    'Disponível em': 'Available on', 'NEW RELEASE': 'NEW RELEASE',
+    'Sobre': 'About', 'Biografia & Press Info': 'Biography & Press Info',
+    'Vava’s Boy é um artista de música eletrónica emergente, natural de Moçambique (África), que representa uma nova vaga de talento africano em constante movimento. Com raízes profundamente assentes em ritmos de inspiração africana, a sua sonoridade atravessa fronteiras, fundindo culturas e energias numa identidade sonora distinta.': 'Vava’s Boy is an emerging electronic music artist from Mozambique, representing a new wave of African talent in constant motion. Rooted in African-inspired rhythms, his sound crosses borders, blending cultures and energy into a distinctive sonic identity.',
+    'Atualmente sediado em Kurukshetra, na Índia, o artista participa ativamente nas vibrantes cenas de música eletrónica de Nova Deli e Chandigarh, levando a sua sonoridade — em constante evolução — a diversos públicos urbanos.': 'Currently based in Kurukshetra, India, he is actively connected to the vibrant electronic music scenes of New Delhi and Chandigarh, bringing his evolving sound to diverse urban audiences.',
+    'O seu estilo musical transita com fluidez entre o Tech House, o Afro House, o Deep House e o Minimal House, resultando em atuações imersivas. Seja em espaços mais intimistas ou em pistas de dança de grande intensidade, os seus sets destacam-se por uma seleção apurada, profundidade rítmica e uma forte ligação com o público.': 'His musical style moves fluidly between Tech House, Afro House, Deep House and Minimal House, creating immersive performances. From intimate venues to high-energy dancefloors, his sets stand out through thoughtful selection, rhythmic depth and a strong connection with the audience.',
+    'Vava’s Boy personifica um espírito cosmopolita — um artista em transição, que absorve e se adapta às influências da cena eletrónica indiana, mantendo-se, contudo, fiel à sua essência africana. O seu percurso reflete não apenas uma deslocação geográfica, mas também uma evolução contínua ao nível do som, da identidade e da expressão artística.': 'Vava’s Boy embodies a cosmopolitan spirit — an evolving artist who absorbs and adapts to influences from India’s electronic scene while remaining true to his African essence. His journey reflects not only a geographical transition, but also a continuous evolution in sound, identity and artistic expression.',
+
+    'Lançamentos, remixes e exclusivos': 'Releases, remixes & exclusives',
+    'Materiais oficiais para promotores e parceiros': 'Official materials for promoters and partners',
+    'Informação técnica e requisitos para eventos.': 'Technical information and event requirements.',
+    'Materiais de imprensa': 'Press materials', 'Downloads oficiais': 'Official downloads',
+    "Preenche os detalhes do evento. O teu programa de email abrirá uma mensagem pronta para enviares para a equipa de Vava's Boy.": "Enter your event details. Your email app will open a prepared message to Vava's Boy.",
+    'O teu nome ou organização': 'Your name or organisation', 'País do evento': 'Event country',
+    'Cidade do evento': 'Event city', 'Orçamento indicativo': 'Indicative budget',
+    'Conta-nos mais sobre o evento, horário, line-up e requisitos...': 'Tell us about the event, schedule, line-up and requirements...',
+    'Enviar pedido de booking ↗': 'Send booking enquiry ↗',
+    'A enviar…': 'Submitting…',
+    'Pedido enviado com sucesso. A equipa de Vava\'s Boy recebeu os teus dados.': 'Enquiry sent successfully. The Vava\'s Boy team has received your details.',
+    'Não foi possível enviar o pedido. Verifica a ligação e tenta novamente, ou contacta vavasboy111@gmail.com.': 'The enquiry could not be sent. Check your connection and try again, or contact vavasboy111@gmail.com.',
+    'Pedido registado com sucesso. Obrigado pelo teu interesse!': 'Request recorded successfully. Thank you for your interest!',
+    'Não foi possível registar a inscrição. Verifica a ligação e tenta novamente.': 'The subscription could not be recorded. Check your connection and try again.',
+    'O pedido será enviado com segurança e ficará disponível para a equipa de Vava\'s Boy.': 'Your enquiry will be submitted securely and made available to the Vava\'s Boy team.',
+    'Recebe novidades sobre novos lançamentos, DJ sets e próximos eventos.': 'Get updates about new releases, DJ sets and upcoming events.',
+    'O teu endereço de email': 'Your email address',
+    "Concordo em enviar um pedido para receber atualizações de Vava's Boy.": "I agree to request updates from Vava's Boy.",
+    'O pedido será registado. O envio automático de newsletters ainda não está ativado.': 'Your request will be recorded. Automated newsletter delivery is not enabled yet.',
+    'Clique para ampliar em alta resolução': 'Click to view in high resolution',
+    'A carregar catálogo musical…': 'Loading music catalogue…',
+    'A carregar DJ Sets e Live Sessions…': 'Loading DJ sets and live sessions…',
+    'Todos os direitos reservados.': 'All rights reserved.',
+
+    'Clique para ampliar em alta resolução': 'Click to view in high resolution',
+    'Downloads & Loja': 'Downloads & Store', 'Bookings': 'Bookings', 'Newsletter': 'Newsletter',
+    'A carregar catálogo musical…': 'Loading music catalogue…',
+    'A carregar DJ Sets e Live Sessions…': 'Loading DJ sets and live sessions…',
+    'Não foi possível carregar o catálogo neste momento.': 'The catalogue could not be loaded right now.',
+    'Não foi possível carregar as sessões neste momento.': 'Sessions could not be loaded right now.',
+    'Ainda não existem lançamentos para apresentar.': 'There are no releases to display yet.',
+    'Ainda não existem sessões para apresentar.': 'There are no sessions to display yet.',
+    'Links das plataformas em atualização': 'Platform links being updated',
+    'Faixa': 'Track', 'Stay Connected': 'Stay Connected',
+    'Be the first to hear what\'s next.': 'Be the first to hear what\'s next.',
+    'Recebe novidades sobre novos lançamentos, DJ sets e próximos eventos.': 'Get updates about new releases, DJ sets and upcoming events.',
+    'O teu endereço de email': 'Your email address',
+    'Autorizo o registo do meu email para receber futuras atualizações de Vava\'s Boy.': 'I consent to my email being recorded to receive future updates from Vava\'s Boy.',
+    'O pedido será registado. O envio automático de newsletters ainda não está ativado.': 'Your request will be recorded. Automated newsletter delivery is not enabled yet.',
+    'Todos os direitos reservados.': 'All rights reserved.',
+    'Direct Bookings': 'Direct Bookings', 'Booking Enquiry': 'Booking Enquiry',
+    'Preenche os detalhes do evento e envia o pedido diretamente através do website.': 'Enter your event details and submit the enquiry directly through the website.',
+    'Nome / Organização': 'Name / Organisation', 'O teu nome ou organização': 'Your name or organisation',
+    'Email de contacto': 'Contact email', 'País': 'Country', 'País do evento': 'Event country',
+    'Cidade': 'City', 'Cidade do evento': 'Event city', 'Data do evento': 'Event date',
+    'Tipo de evento': 'Event type', 'Orçamento / Fee (opcional)': 'Budget / Fee (optional)',
+    'Orçamento indicativo': 'Indicative budget', 'Mensagem': 'Message',
+    'Enviar pedido de booking ↗': 'Send booking enquiry ↗',
+    'A enviar…': 'Submitting…',
+    'Pedido enviado com sucesso. A equipa de Vava\'s Boy recebeu os teus dados.': 'Enquiry sent successfully. The Vava\'s Boy team has received your details.',
+    'Não foi possível enviar o pedido. Verifica a ligação e tenta novamente, ou contacta vavasboy111@gmail.com.': 'The enquiry could not be sent. Check your connection and try again, or contact vavasboy111@gmail.com.',
+    'Pedido registado com sucesso. Obrigado pelo teu interesse!': 'Request recorded successfully. Thank you for your interest!',
+    'Não foi possível registar a inscrição. Verifica a ligação e tenta novamente.': 'The subscription could not be recorded. Check your connection and try again.',
+    'O pedido será enviado com segurança e ficará disponível para a equipa de Vava\'s Boy.': 'Your enquiry will be submitted securely and made available to the Vava\'s Boy team.',
+    'Sobre': 'About', 'VAVA\'S BOY UPDATES': 'VAVA\'S BOY UPDATES',
+    'Modo Escuro': 'Dark Mode', 'Modo Claro': 'Light Mode',
+    'Copiar': 'Copy', 'E-mail': 'Email', 'Baixar Press Kit Completo (Fotos HD + Logos)': 'Download Complete Press Kit (HD Photos + Logos)',
+    "Logótipo oficial Vava\'s Boy · ficheiro PNG": "Official Vava\'s Boy logo · PNG file",
+    'Informação técnica e requisitos para eventos.': 'Technical information and event requirements.',
+    'Materiais promocionais e conteúdos autorizados.': 'Promotional materials and authorised content.',
+    "O teu programa de email abrirá uma mensagem pronta para enviares para a equipa de Vava\'s Boy.": "Your email app will open a prepared message to Vava\'s Boy.",
+    "O teu programa de email abrirá uma mensagem pronta para enviares para a equipa de Vava’s Boy.": "Your email app will open a prepared message to Vava’s Boy.",
+    'O teu nome ou organização': 'Your name or organisation', 'País do evento': 'Event country',
+    'Cidade do evento': 'Event city', 'Data do evento': 'Event date', 'Tipo de evento': 'Event type',
+    'Orçamento indicativo': 'Indicative budget', 'Conta-nos mais sobre o evento, horário, line-up e requisitos...': 'Tell us about the event, schedule, line-up and requirements...',
+    'O teu endereço de email': 'Your email address', "Concordo em enviar um pedido para receber atualizações de Vava\'s Boy.": "I agree to request updates from Vava\'s Boy.",
+    'Baixar Press Kit Completo (Fotos HD + Logos)': 'Download Complete Press Kit (HD Photos + Logos)',
+    'Abrir no YouTube': 'Open on YouTube', 'Abrir no SoundCloud': 'Open on SoundCloud',
+    'Links das plataformas em atualização': 'Platform links are being updated',
+    'Sincronização automática ativa': 'Automatic sync active', 'Integração parcialmente configurada': 'Integration partially configured',
+    'Catálogo de reserva; falta ligar as APIs': 'Fallback catalogue; APIs still need to be connected',
+    'Integração parcial': 'Partial integration', 'Catálogo de reserva': 'Fallback catalogue',
+    'lançamento(s) no catálogo': 'release(s) in catalogue', 'DJ Set(s) / Live Session(s)': 'DJ Set(s) / Live Session(s)',
+    'Não foi possível carregar o catálogo neste momento.': 'The catalogue could not be loaded right now.',
+    'Não foi possível carregar as sessões neste momento.': 'Sessions could not be loaded right now.',
+    'Ainda não existem lançamentos para apresentar.': 'There are no releases to display yet.',
+    'Ainda não existem sessões para apresentar.': 'There are no sessions to display yet.',
+    'NEW RELEASE': 'NEW RELEASE', 'Tracklist ▴': 'Tracklist ▴', 'Tracklist ▾': 'Tracklist ▾',
+    'Baixar': 'Download', 'Fotografia oficial do artista': 'Official artist photograph'
+  };
+  const reverseTranslations = Object.fromEntries(Object.entries(translations).map(([pt, en]) => [en, pt]));
+  const originalTextNodes = new WeakMap();
+  const translatableAttributes = ['placeholder', 'title', 'aria-label', 'alt'];
+  const originalAttributes = new WeakMap();
+  let currentLanguage = 'en';
+  function translateTextNode(node) {
+    if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
+    const originalValue = originalTextNodes.get(node);
+    const original = originalValue.trim();
+    if (!original) return;
+    const translated = currentLanguage === 'en' ? (translations[original] || original) : (reverseTranslations[original] || original);
+    const leading = originalValue.match(/^\s*/)?.[0] || '';
+    const trailing = originalValue.match(/\s*$/)?.[0] || '';
+    node.nodeValue = leading + translated + trailing;
+  }
+  function translateElementAttributes(element) {
+    if (!(element instanceof Element)) return;
+    translatableAttributes.forEach((attribute) => {
+      if (!element.hasAttribute(attribute)) return;
+      let saved = originalAttributes.get(element);
+      if (!saved) { saved = {}; originalAttributes.set(element, saved); }
+      if (!(attribute in saved)) saved[attribute] = element.getAttribute(attribute);
+      const original = saved[attribute];
+      const translated = currentLanguage === 'en' ? (translations[original] || original) : (reverseTranslations[original] || original);
+      element.setAttribute(attribute, translated);
+    });
+  }
+  function translateSubtree(root) {
+    if (root.nodeType === Node.TEXT_NODE) { translateTextNode(root); return; }
+    if (!(root instanceof Element || root === document.body)) return;
+    if (root instanceof Element) translateElementAttributes(root);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) translateTextNode(node);
+    if (root instanceof Element) root.querySelectorAll('*').forEach(translateElementAttributes);
+  }
+  function applyLanguage(language) {
+    currentLanguage = language === 'pt' ? 'pt' : 'en';
+    document.documentElement.lang = currentLanguage === 'pt' ? 'pt-PT' : 'en';
+    translateSubtree(document.body);
+    document.querySelectorAll('[data-language]').forEach((button) => {
+      const active = button.dataset.language === currentLanguage;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    try { localStorage.setItem('vavasboy-language', currentLanguage); } catch (_) { /* private browsing */ }
+  }
+  const languageObserver = new MutationObserver((records) => {
+    records.forEach((record) => record.addedNodes.forEach((node) => translateSubtree(node)));
+  });
+  languageObserver.observe(document.body, { childList: true, subtree: true });
+  let preferredLanguage = 'en';
+  try { preferredLanguage = localStorage.getItem('vavasboy-language') || 'en'; } catch (_) { /* private browsing */ }
+  document.querySelectorAll('[data-language]').forEach((button) => button.addEventListener('click', () => applyLanguage(button.dataset.language)));
+  applyLanguage(preferredLanguage);
 
   document.addEventListener('keydown', (event) => {
     if (lightbox?.classList.contains('open')) {

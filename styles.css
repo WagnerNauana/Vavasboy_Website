@@ -1653,3 +1653,375 @@ button:active, .action-chip:active, .social-btn:active { transform: scale(.975);
     transform: none !important; box-shadow: none !important;
   }
 }
+
+/* ==========================================================================
+   PREMIUM CARD FINISH — editorial depth, softer geometry and tactile motion
+   ========================================================================== */
+:root {
+  --card-radius: 16px;
+  --card-shadow: 0 5px 18px rgba(17, 17, 17, .045);
+  --card-shadow-hover: 0 18px 42px rgba(17, 17, 17, .13);
+  --accent-metal: #b99a66;
+}
+[data-theme="dark"] {
+  --card-shadow: 0 6px 22px rgba(0, 0, 0, .22);
+  --card-shadow-hover: 0 20px 46px rgba(0, 0, 0, .42);
+  --accent-metal: #d1b27b;
+}
+.release-card, .session-card, .track-card, .media-card,
+.feature-card, .booking-card, .newsletter-card, .embed-box {
+  position: relative;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: transform .42s var(--motion-out), box-shadow .42s var(--motion-out),
+    border-color .35s ease, background-color .35s ease;
+}
+.release-card, .session-card, .track-card, .media-card,
+.booking-card, .newsletter-card, .embed-box {
+  overflow: hidden;
+}
+.release-card, .feature-card, .booking-card, .newsletter-card {
+  background-image: linear-gradient(145deg, rgba(255,255,255,.48), rgba(255,255,255,0) 58%);
+}
+[data-theme="dark"] .release-card,
+[data-theme="dark"] .feature-card,
+[data-theme="dark"] .booking-card,
+[data-theme="dark"] .newsletter-card {
+  background-image: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,0) 60%);
+}
+.release-card { padding: 13px; gap: 13px; border-radius: var(--card-radius); }
+.release-cover, .feature-cover, .track-cover-wrap, .media-thumb,
+.press-photo-btn { border-radius: 11px; }
+.release-cover img, .feature-cover img, .media-thumb img {
+  transition: transform .75s var(--motion-out), filter .5s ease;
+}
+.release-card:hover, .session-card:hover, .track-card:hover,
+.media-card:hover, .feature-card:hover, .booking-card:hover, .newsletter-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: color-mix(in srgb, var(--accent-metal) 65%, var(--border-hairline));
+}
+.release-card:hover .release-cover img,
+.feature-card:hover .feature-cover img,
+.media-card:hover .media-thumb img {
+  transform: scale(1.055);
+  filter: saturate(1.08);
+}
+.release-title { letter-spacing: -.015em; }
+.release-new-tag {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: var(--accent-metal);
+  color: #111;
+  font-size: .61rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  box-shadow: 0 3px 10px rgba(185,154,102,.22);
+}
+.platform-btn {
+  min-height: 34px;
+  border-radius: 999px;
+  padding: 8px 12px;
+  transition: transform .28s var(--motion-out), background-color .28s ease,
+    border-color .28s ease, color .28s ease, box-shadow .28s ease;
+}
+.platform-btn:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(0,0,0,.1); }
+.section-index { color: var(--accent-metal); }
+.section-title { letter-spacing: -.035em; }
+.section-header { position: relative; padding-bottom: 13px; }
+.section-header::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 2px;
+  border-radius: 2px; background: var(--accent-metal); opacity: .85;
+  transform-origin: left; transition: width .5s var(--motion-out);
+}
+.epk-section:focus-within .section-header::after,
+.epk-section:hover .section-header::after { width: 76px; }
+.nav-pill { border-radius: 999px; }
+.social-btn { box-shadow: 0 3px 12px rgba(0,0,0,.045); }
+.press-photo-btn { border-radius: 13px; box-shadow: var(--card-shadow); }
+.booking-card, .newsletter-card { padding: 22px; }
+.session-card { border-radius: var(--card-radius); box-shadow: var(--card-shadow); }
+.session-body { padding: 19px 20px; }
+
+/* A more fluid entrance for dynamically-created release and session cards. */
+.catalog-enter { animation: catalog-enter .72s var(--motion-out) both; }
+.catalog-enter:nth-child(2) { animation-delay: 55ms; }
+.catalog-enter:nth-child(3) { animation-delay: 110ms; }
+.catalog-enter:nth-child(4) { animation-delay: 165ms; }
+@keyframes catalog-enter {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-metal);
+  outline-offset: 4px;
+}
+@media (hover: none) and (pointer: coarse) {
+  .release-card:hover, .session-card:hover, .track-card:hover, .media-card:hover,
+  .feature-card:hover, .booking-card:hover, .newsletter-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-enter { animation: none !important; }
+  .release-card, .session-card, .track-card, .media-card, .feature-card,
+  .booking-card, .newsletter-card, .platform-btn, .section-header::after { transition: none !important; }
+}
+
+/* Language selector and final interaction polish */
+.language-switch{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--border-hairline);border-radius:999px;background:rgba(12,12,12,.34);backdrop-filter:blur(12px);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.08em}
+.language-option{border:0;background:transparent;color:rgba(255,255,255,.62);font:inherit;cursor:pointer;padding:2px;transition:color .2s ease,transform .2s ease}
+.language-option:hover{color:#fff;transform:translateY(-1px)}
+.language-option.active{color:var(--accent-metal)}
+.hero-top-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:520px){.hero-top-bar{gap:7px}.language-switch{padding:6px 8px}.hero-badge{font-size:.62rem}}
+
+/* PREMIUM INTERACTION PASS — refined surfaces, accessible focus and motion */
+:root {
+  --vb-gold: #c6a36b;
+  --vb-gold-soft: rgba(198,163,107,.18);
+  --vb-ease: cubic-bezier(.2,.8,.2,1);
+}
+.release-card, .session-card, .media-card, .feature-card, .booking-card,
+.newsletter-card, .embed-box, .press-photo-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(198,163,107,.16);
+  border-radius: 18px;
+  background-clip: padding-box;
+  transition: transform .48s var(--vb-ease), border-color .38s ease,
+    box-shadow .48s var(--vb-ease), background-color .38s ease;
+}
+.release-card::before, .session-card::before, .media-card::before,
+.feature-card::before, .booking-card::before, .newsletter-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 15%, rgba(255,255,255,.055) 48%, transparent 75%);
+  transform: translateX(-65%);
+  transition: opacity .35s ease, transform .85s var(--vb-ease);
+}
+.release-card:hover::before, .session-card:hover::before, .media-card:hover::before,
+.feature-card:hover::before, .booking-card:hover::before, .newsletter-card:hover::before {
+  opacity: 1;
+  transform: translateX(65%);
+}
+.release-card:hover, .session-card:hover, .media-card:hover, .feature-card:hover,
+.booking-card:hover, .newsletter-card:hover, .press-photo-btn:hover {
+  border-color: rgba(198,163,107,.52);
+  box-shadow: 0 22px 55px rgba(0,0,0,.24), 0 0 0 1px rgba(198,163,107,.08);
+  transform: translateY(-6px);
+}
+[data-theme="dark"] .release-card, [data-theme="dark"] .session-card,
+[data-theme="dark"] .media-card, [data-theme="dark"] .feature-card,
+[data-theme="dark"] .booking-card, [data-theme="dark"] .newsletter-card {
+  background-image: linear-gradient(145deg, rgba(255,255,255,.035), transparent 52%);
+}
+.release-cover, .feature-cover, .track-cover-wrap, .media-thumb { overflow: hidden; }
+.release-cover img, .feature-cover img, .track-cover-wrap img, .media-thumb img,
+.press-photo-btn img {
+  transition: transform .85s var(--vb-ease), filter .6s ease;
+  will-change: transform;
+}
+.release-card:hover .release-cover img, .feature-card:hover .feature-cover img,
+.media-card:hover .media-thumb img, .press-photo-btn:hover img {
+  transform: scale(1.055);
+  filter: saturate(1.06) contrast(1.025);
+}
+.release-new-tag {
+  border: 1px solid rgba(198,163,107,.42);
+  background: linear-gradient(120deg, rgba(198,163,107,.2), rgba(198,163,107,.07));
+  letter-spacing: .13em;
+}
+.platform-btn, .action-chip, .nav-pill, .social-btn, .language-option {
+  transition: transform .28s var(--vb-ease), border-color .28s ease,
+    background-color .28s ease, color .28s ease, box-shadow .28s ease;
+}
+.platform-btn:hover, .action-chip:hover, .social-btn:hover { transform: translateY(-2px); }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--vb-gold);
+  outline-offset: 4px;
+}
+.catalog-enter {
+  animation: catalog-card-arrive .72s var(--vb-ease) both;
+  animation-delay: calc(var(--card-index, 0) * 65ms);
+}
+@keyframes catalog-card-arrive {
+  from { opacity: 0; transform: translate3d(0,22px,0) scale(.985); filter: blur(3px); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+}
+.section-header { transition: opacity .5s ease, transform .6s var(--vb-ease); }
+.language-option[aria-pressed="true"] { box-shadow: 0 0 0 1px rgba(198,163,107,.35), 0 4px 16px rgba(198,163,107,.12); }
+@media (hover: none) {
+  .release-card:hover, .session-card:hover, .media-card:hover, .feature-card:hover,
+  .booking-card:hover, .newsletter-card:hover, .press-photo-btn:hover { transform: none; }
+  .release-card:hover::before, .session-card:hover::before, .media-card:hover::before,
+  .feature-card:hover::before, .booking-card:hover::before, .newsletter-card:hover::before { opacity: 0; }
+}
+@media (max-width: 680px) {
+  .release-card, .session-card, .media-card, .feature-card, .booking-card, .newsletter-card { border-radius: 15px; }
+  .release-card:hover, .session-card:hover, .media-card:hover, .feature-card:hover,
+  .booking-card:hover, .newsletter-card:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-enter { animation: none !important; }
+  .release-card, .session-card, .media-card, .feature-card, .booking-card,
+  .newsletter-card, .press-photo-btn, .release-cover img, .feature-cover img,
+  .track-cover-wrap img, .media-thumb img, .platform-btn, .action-chip,
+  .nav-pill, .social-btn, .language-option { transition: none !important; }
+  .release-card:hover, .session-card:hover, .media-card:hover, .feature-card:hover,
+  .booking-card:hover, .newsletter-card:hover, .press-photo-btn:hover { transform: none !important; }
+}
+
+/* Booking and newsletter refinement — clear focus, readable fields, calm feedback. */
+.booking-form-card, .newsletter-card { position: relative; isolation: isolate; }
+.booking-form label, .newsletter-form label { display: grid; gap: 9px; }
+.booking-form input, .booking-form select, .booking-form textarea,
+.newsletter-form input[type="email"] {
+  width: 100%; min-width: 0; border: 1px solid rgba(198,163,107,.22);
+  border-radius: 12px; background: rgba(255,255,255,.035);
+  color: inherit; padding: 13px 15px; transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.booking-form input:hover, .booking-form select:hover, .booking-form textarea:hover,
+.newsletter-form input[type="email"]:hover { border-color: rgba(198,163,107,.48); background: rgba(255,255,255,.055); }
+.booking-form input:focus-visible, .booking-form select:focus-visible, .booking-form textarea:focus-visible,
+.newsletter-form input[type="email"]:focus-visible {
+  border-color: var(--vb-gold); background: rgba(198,163,107,.055);
+  box-shadow: 0 0 0 4px rgba(198,163,107,.10); outline: none;
+}
+.booking-form textarea { resize: vertical; min-height: 130px; }
+.booking-form-status, .newsletter-status { max-width: 68ch; line-height: 1.65; }
+.booking-form-submit .action-chip, .newsletter-input-row .action-chip { min-height: 46px; }
+.newsletter-consent { align-items: start; line-height: 1.55; }
+.newsletter-consent input { accent-color: var(--vb-gold); margin-top: .22em; }
+@media (max-width: 680px) {
+  .booking-form input, .booking-form select, .booking-form textarea,
+  .newsletter-form input[type="email"] { font-size: 16px; }
+  .booking-form-submit .action-chip, .newsletter-input-row .action-chip { width: 100%; justify-content: center; }
+}
+
+/* ======================================================================
+   MOBILE / TABLET QUALITY PASS — layout stability and touch ergonomics
+   ====================================================================== */
+.epk-sheet,
+.epk-section,
+.section-header,
+.about-grid,
+.releases-grid,
+.booking-form,
+.newsletter-card { min-width: 0; }
+
+body {
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.quick-nav-wrap { isolation: isolate; }
+.quick-nav-wrap::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--nav-glass));
+}
+.quick-nav { scroll-snap-type: x proximity; }
+.quick-nav .nav-pill { scroll-snap-align: start; }
+.quick-nav .nav-pill:focus-visible { scroll-margin-inline: 16px; }
+
+@media (max-width: 760px) {
+  .hero-top-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-badge { min-width: 0; max-width: none; white-space: normal; }
+  .language-switch { justify-self: end; }
+  .theme-toggle { justify-self: end; white-space: nowrap; }
+  .epk-section { scroll-margin-top: 76px; }
+  .section-subtitle { max-width: 100%; line-height: 1.45; }
+  .platform-btn { min-height: 40px; }
+  .booking-actions .action-chip { min-height: 44px; }
+  .booking-form-submit { align-items: stretch; }
+  .booking-form-status { flex: 1 1 100%; }
+  .newsletter-consent { grid-template-columns: 18px minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .hero-top-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+  .hero-badge { grid-column: 1 / -1; justify-self: start; }
+  .language-switch { grid-column: 1; grid-row: 2; justify-self: start; }
+  .theme-toggle { grid-column: 2; grid-row: 2; }
+  .quick-nav { padding-right: 30px; }
+  .section-header { flex-wrap: wrap; }
+  .section-title-group { flex-wrap: wrap; row-gap: 4px; }
+  .press-photo-btn { aspect-ratio: 4 / 5; }
+  .booking-form-card { border-radius: 15px; }
+  .booking-form-submit .action-chip { width: 100%; min-height: 48px; }
+  .newsletter-input-row { gap: 10px; }
+  .newsletter-input-row input { min-height: 46px; }
+}
+
+@media (max-width: 360px) {
+  .hero-top-bar { left: 10px; right: 10px; }
+  .hero-badge { font-size: .56rem; letter-spacing: .08em; padding: 6px 9px; }
+  .theme-toggle { min-height: 40px; font-size: .59rem; }
+  .language-switch { font-size: .66rem; }
+  .epk-section { padding-inline: 12px; }
+  .quick-nav { padding-inline: 10px 28px; }
+  .nav-pill { padding-inline: 10px; font-size: .7rem; }
+  .release-card { padding: 10px; }
+  .platform-btn { padding-inline: 8px; font-size: .68rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-nav { scroll-behavior: auto; }
+}
+
+
+/* Netlify form protection and submission feedback */
+.form-honeypot {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.booking-form button[aria-busy="true"],
+.newsletter-form button[aria-busy="true"] { opacity: .7; cursor: wait; }
+.booking-form button:disabled,
+.newsletter-form button:disabled { opacity: .65; cursor: not-allowed; }
+
+
+/* Accessibility: keyboard skip link and clear focus destination. */
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #d6b56d;
+  color: #111;
+  font-weight: 800;
+  transform: translateY(-160%);
+  transition: transform 160ms ease;
+}
+.skip-link:focus { transform: translateY(0); }
+#main-content:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .skip-link { transition: none; }
+}
